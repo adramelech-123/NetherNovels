@@ -9,26 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrowseRouteImport } from './routes/browse'
-import { Route as HomeRouteImport } from './routes/home'
-import { Route as RankingsRouteImport } from './routes/rankings'
-import { Route as CompareIdRouteImport } from './routes/compare/$id'
-import { Route as CoversIdRouteImport } from './routes/covers/$id'
-import { Route as SeriesIdRouteImport } from './routes/series/$id'
+import { Route as CompareIndexRouteImport } from './routes/compare.index'
+import { Route as CompareIdRouteImport } from './routes/compare.$id'
+import { Route as CoversIdRouteImport } from './routes/covers.$id'
+import { Route as PopularCategoryRouteImport } from './routes/popular.$category'
+import { Route as RankingsCategoryRouteImport } from './routes/rankings.$category'
+import { Route as SeriesIdRouteImport } from './routes/series.$id'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrowseRoute = BrowseRouteImport.update({
   id: '/browse',
   path: '/browse',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RankingsRoute = RankingsRouteImport.update({
-  id: '/rankings',
-  path: '/rankings',
+const CompareIndexRoute = CompareIndexRouteImport.update({
+  id: '/compare/',
+  path: '/compare/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareIdRoute = CompareIdRouteImport.update({
@@ -41,6 +43,16 @@ const CoversIdRoute = CoversIdRouteImport.update({
   path: '/covers/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PopularCategoryRoute = PopularCategoryRouteImport.update({
+  id: '/popular/$category',
+  path: '/popular/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingsCategoryRoute = RankingsCategoryRouteImport.update({
+  id: '/rankings/$category',
+  path: '/rankings/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SeriesIdRoute = SeriesIdRouteImport.update({
   id: '/series/$id',
   path: '/series/$id',
@@ -48,68 +60,89 @@ const SeriesIdRoute = SeriesIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
-  '/home': typeof HomeRoute
-  '/rankings': typeof RankingsRoute
   '/compare/$id': typeof CompareIdRoute
   '/covers/$id': typeof CoversIdRoute
+  '/popular/$category': typeof PopularCategoryRoute
+  '/rankings/$category': typeof RankingsCategoryRoute
   '/series/$id': typeof SeriesIdRoute
+  '/compare/': typeof CompareIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
-  '/home': typeof HomeRoute
-  '/rankings': typeof RankingsRoute
   '/compare/$id': typeof CompareIdRoute
   '/covers/$id': typeof CoversIdRoute
+  '/popular/$category': typeof PopularCategoryRoute
+  '/rankings/$category': typeof RankingsCategoryRoute
   '/series/$id': typeof SeriesIdRoute
+  '/compare': typeof CompareIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
-  '/home': typeof HomeRoute
-  '/rankings': typeof RankingsRoute
   '/compare/$id': typeof CompareIdRoute
   '/covers/$id': typeof CoversIdRoute
+  '/popular/$category': typeof PopularCategoryRoute
+  '/rankings/$category': typeof RankingsCategoryRoute
   '/series/$id': typeof SeriesIdRoute
+  '/compare/': typeof CompareIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/browse'
-    | '/home'
-    | '/rankings'
     | '/compare/$id'
     | '/covers/$id'
+    | '/popular/$category'
+    | '/rankings/$category'
     | '/series/$id'
+    | '/compare/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/browse'
-    | '/home'
-    | '/rankings'
     | '/compare/$id'
     | '/covers/$id'
+    | '/popular/$category'
+    | '/rankings/$category'
     | '/series/$id'
+    | '/compare'
   id:
     | '__root__'
+    | '/'
     | '/browse'
-    | '/home'
-    | '/rankings'
     | '/compare/$id'
     | '/covers/$id'
+    | '/popular/$category'
+    | '/rankings/$category'
     | '/series/$id'
+    | '/compare/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   BrowseRoute: typeof BrowseRoute
-  HomeRoute: typeof HomeRoute
-  RankingsRoute: typeof RankingsRoute
   CompareIdRoute: typeof CompareIdRoute
   CoversIdRoute: typeof CoversIdRoute
+  PopularCategoryRoute: typeof PopularCategoryRoute
+  RankingsCategoryRoute: typeof RankingsCategoryRoute
   SeriesIdRoute: typeof SeriesIdRoute
+  CompareIndexRoute: typeof CompareIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/browse': {
       id: '/browse'
       path: '/browse'
@@ -117,18 +150,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrowseRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/home': {
-      id: '/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rankings': {
-      id: '/rankings'
-      path: '/rankings'
-      fullPath: '/rankings'
-      preLoaderRoute: typeof RankingsRouteImport
+    '/compare/': {
+      id: '/compare/'
+      path: '/compare'
+      fullPath: '/compare/'
+      preLoaderRoute: typeof CompareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare/$id': {
@@ -145,6 +171,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoversIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/popular/$category': {
+      id: '/popular/$category'
+      path: '/popular/$category'
+      fullPath: '/popular/$category'
+      preLoaderRoute: typeof PopularCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rankings/$category': {
+      id: '/rankings/$category'
+      path: '/rankings/$category'
+      fullPath: '/rankings/$category'
+      preLoaderRoute: typeof RankingsCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/series/$id': {
       id: '/series/$id'
       path: '/series/$id'
@@ -156,13 +196,24 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   BrowseRoute: BrowseRoute,
-  HomeRoute: HomeRoute,
-  RankingsRoute: RankingsRoute,
   CompareIdRoute: CompareIdRoute,
   CoversIdRoute: CoversIdRoute,
+  PopularCategoryRoute: PopularCategoryRoute,
+  RankingsCategoryRoute: RankingsCategoryRoute,
   SeriesIdRoute: SeriesIdRoute,
+  CompareIndexRoute: CompareIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
