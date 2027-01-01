@@ -18,6 +18,13 @@ export const Route = createRootRoute({
       { title: "NetherNovels • Volume ratings" },
     ],
     links: [{ rel: "stylesheet", href: "/style.css" }],
+    scripts: [
+      {
+        type: "module",
+        src: "https://static.cloudflareinsights.com/beacon.min.js",
+        "data-cf-beacon": '{"token": "1e21ad9e7ebf40d58ccc639fb5de7a6d"}',
+      },
+    ],
   }),
   shellComponent: ({ children }) => (
     <html lang="en">
